@@ -7,11 +7,10 @@ function PLUGIN:PostInstall(ctx)
 
 	local src_dir = install_path
 	if not file.exists(file.join_path(install_path, "build.zig")) then
-		local entries = cmd.exec("ls '" .. install_path .. "'")
+		local entries = cmd.exec("find '" .. install_path .. "' -maxdepth 1 -mindepth 1 -type d")
 		for entry in entries:gmatch("[^\n]+") do
-			local candidate = file.join_path(install_path, entry)
-			if file.exists(file.join_path(candidate, "build.zig")) then
-				src_dir = candidate
+			if file.exists(file.join_path(entry, "build.zig")) then
+				src_dir = entry
 				break
 			end
 		end

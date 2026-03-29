@@ -30,10 +30,6 @@ function PLUGIN:PostInstall(ctx)
 	local dest_binary = file.join_path(bin_dir, "roc")
 	cmd.exec(string.format("cp '%s' '%s'", roc_binary, dest_binary))
 
-	log.info("Building roc_language_server from " .. src_dir .. " (this may take a while)")
-	cmd.exec("cargo build -p roc_language_server --release", { cwd = src_dir, timeout = 1800 })
-
-	local lsp_binary = file.join_path(src_dir, "target", "release", "roc_language_server")
 	local dest_lsp = file.join_path(bin_dir, "roc_language_server")
-	cmd.exec(string.format("cp '%s' '%s'", lsp_binary, dest_lsp))
+	cmd.exec(string.format("ln -sf roc '%s'", dest_lsp))
 end
